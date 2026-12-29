@@ -1,0 +1,4 @@
+credentials.json
+live_uae_telemetry.csv
+__pycache__/
+*.pyc
