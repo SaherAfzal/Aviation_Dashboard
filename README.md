@@ -1,19 +1,153 @@
 # UAE Live Aviation Telemetry & SATCOM Dashboard
 
-A small project I built to pull live flight data over UAE airspace using the OpenSky Network API, simulate dynamic SATCOM link selection based on aircraft range and speed, and plot everything in Power BI.
+A Python-based project that collects live aircraft data over UAE airspace using the OpenSky Network API, processes flight telemetry, simulates SATCOM link selection, and visualizes the results using Power BI.
+
+The project combines aviation data collection, telemetry processing, communication-link simulation, and data visualization.
 
 ![UAE Live Flight Map & SATCOM Link](assets/uae-flight-map.png)
 
-## How it works
+## Project Overview
 
-- **Live data fetching (`main.py`):** Logs in with OAuth2 and checks the OpenSky API every 20 seconds for aircraft inside the UAE bounding box (`22.5°N–26.3°N`, `51.5°E–56.4°E`).
-- **Aviation units & SATCOM routing:** Converts velocity and altitude to knots and feet, calculates distance from Abu Dhabi, and picks a simulated link (`VHF/Ground`, `L-Band SATCOM`, or `Ka-Band SATCOM`) with estimated signal quality and latency.
-- **CSV export & history:** Updates `live_uae_telemetry.csv` for Power BI, flags emergency squawks (`7500`, `7600`, `7700`) or unusual low-altitude high-speed flights, and appends snapshots to `telemetry_history.csv`.
-- **Dashboard (`Flight_Tracker.pbix`):** Reads from the live CSV and plots aircraft color-coded by their active SATCOM link.
+This project explores how live aircraft data can be collected and processed to monitor flight activity across UAE airspace. It uses aircraft position, altitude, velocity, and other available flight information to generate structured telemetry data.
 
-## Setup
+A rule-based SATCOM simulation is also included to demonstrate how different communication links could be selected based on aircraft distance and speed.
 
-1. Install the required packages:
-   ```bash
-   python -m pip install pandas requests
-   python -m pip install git+[https://github.com/openskynetwork/opensky-api.git#subdirectory=python](https://github.com/openskynetwork/opensky-api.git#subdirectory=python)
+## Features
+
+- Retrieves live aircraft data from the OpenSky Network API within a defined UAE geographical bounding box.
+- Converts aircraft velocity into knots and altitude into feet.
+- Calculates aircraft distance relative to Abu Dhabi.
+- Simulates communication-link selection between VHF/Ground, L-Band SATCOM, and Ka-Band SATCOM.
+- Generates estimated signal-quality and latency values for the selected link.
+- Flags emergency squawk codes (7500, 7600, and 7700) and unusual low-altitude, high-speed flight conditions.
+- Exports processed telemetry to CSV files for further analysis.
+- Maintains historical telemetry snapshots.
+- Visualizes aircraft positions in Power BI, with aircraft color-coded according to their selected simulated communication link.
+
+## SATCOM Link Simulation
+
+The project uses a rule-based approach to select between three communication-link categories:
+
+| Link Type | Description |
+| :--- | :--- |
+| VHF / Ground | Simulated ground-based communication link |
+| L-Band SATCOM | Simulated satellite communication link |
+| Ka-Band SATCOM | Simulated satellite communication link |
+
+The selection logic considers aircraft distance and speed. Signal quality and latency are estimated by the simulation and do not represent measurements from actual satellite infrastructure.
+
+## System Architecture
+
+The overall workflow is:
+
+```mermaid
+flowchart TD
+    A[OpenSky Network API] --> B[Python Data Collection]
+    B --> C[Telemetry Processing]
+    C --> D[Unit Conversion and Distance Calculation]
+    D --> E[SATCOM Link Simulation]
+    E --> F[Signal Quality and Latency Estimates]
+    F --> G[Live Telemetry CSV]
+    F --> H[Historical Telemetry CSV]
+    G --> I[Power BI Dashboard]
+    H --> I
+```
+
+1. Python authenticates with the OpenSky API using OAuth2 credentials.
+2. Aircraft data is retrieved from the defined UAE bounding box.
+3. Flight information is processed and converted into aviation units.
+4. Aircraft distance from Abu Dhabi is calculated.
+5. The SATCOM simulation selects a communication link and generates estimated metrics.
+6. Processed data is exported to CSV files.
+7. Power BI uses the telemetry data to visualize aircraft activity.
+
+## Technologies Used
+
+| Category | Technology |
+| :--- | :--- |
+| Programming Language | Python |
+| Aviation Data Source | OpenSky Network API |
+| Authentication | OAuth2 |
+| Data Processing | Pandas |
+| HTTP Requests | Requests |
+| Data Storage | CSV |
+| Data Visualization | Microsoft Power BI |
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/SaherAfzal/Aviation_Dashboard.git
+cd Aviation_Dashboard
+```
+
+### 2. Install dependencies
+
+```bash
+python -m pip install pandas requests
+python -m pip install git+https://github.com/openskynetwork/opensky-api.git#subdirectory=python
+```
+
+### 3. Configure OpenSky credentials
+
+Use `credentials.example.json` as a reference for the credentials configuration.
+
+Add your own OpenSky API credentials locally. Do not upload personal credentials or secret values to GitHub.
+
+### 4. Run the Python script
+
+```bash
+python main.py
+```
+
+The script periodically retrieves and processes aircraft data, updating the telemetry CSV output.
+
+### 5. Open the Power BI dashboard
+
+Open `Flight_Tracker.pbix` in Microsoft Power BI Desktop.
+
+Configure the dashboard to read the generated live telemetry CSV file from your local project directory. Keep the Python script running while monitoring live updates.
+
+## Dashboard
+
+The Power BI dashboard displays aircraft activity across UAE airspace using the telemetry generated by the Python script. Aircraft are color-coded according to their selected simulated SATCOM communication link.
+
+![UAE Aviation Dashboard](assets/uae-flight-map.png)
+
+## Repository Structure
+
+```text
+Aviation_Dashboard/
+│
+├── main.py
+├── Flight_Tracker.pbix
+├── credentials.example.json
+├── telemetry_history.csv
+├── README.md
+│
+└── assets/
+    └── uae-flight-map.png
+```
+
+Live telemetry CSV files are generated when the Python script runs.
+
+## Limitations
+
+- Aircraft data availability depends on the OpenSky Network API and its coverage.
+- The retrieved data does not necessarily represent every aircraft operating in UAE airspace.
+- SATCOM link selection is simulated using rule-based logic.
+- Signal quality and latency values are estimates rather than measurements from real satellite communication systems.
+- Continuous monitoring depends on API availability, authentication, and network connectivity.
+
+## Project Objective
+
+This project explores the use of real-time aviation data, telemetry processing, communication-link simulation, and interactive visualization in an aviation monitoring context.
+
+It demonstrates how publicly available flight data can be transformed into structured information for analysis and visualization.
+
+---
+
+**Developed by Saher Afzal**
+
+[GitHub Repository](https://github.com/SaherAfzal/Aviation_Dashboard)
