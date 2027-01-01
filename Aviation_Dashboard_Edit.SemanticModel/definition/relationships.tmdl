@@ -1,0 +1,5 @@
+relationship 68a18aee-597e-410e-bc17-46fad6646a16
+	joinOnDateBehavior: datePartOnly
+	fromColumn: live_uae_telemetry.Timestamp_UTC
+	toColumn: LocalDateTable_ca5357d1-eb99-4f4e-a2b8-1fd7fe778f20.Date
+

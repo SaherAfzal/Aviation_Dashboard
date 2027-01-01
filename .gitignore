@@ -1,4 +1,21 @@
+# Secrets
 credentials.json
-live_uae_telemetry.csv
+
+# Python
+.venv/
 __pycache__/
-*.pyc
+*.py[cod]
+
+# Local Power BI / editor artifacts
+.DS_Store
+Thumbs.db
+
+# Local credentials and generated files
+credentials.json
+**/credentials.json
+live_uae_telemetry.csv
+*.zip
+
+# Power BI temporary workspace folders
+.pbi/
+**/.pbi/**

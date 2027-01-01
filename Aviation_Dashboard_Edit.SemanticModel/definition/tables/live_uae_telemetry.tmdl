@@ -1,0 +1,194 @@
+table live_uae_telemetry
+	lineageTag: 90921782-a4d2-416e-960f-3ed20a70ee0a
+
+	measure 'Total Aircraft' = COUNTROWS('live_uae_telemetry')
+		formatString: #,0
+		displayFolder: KPIs
+
+	measure 'Active Alerts' = CALCULATE(COUNTROWS('live_uae_telemetry'), 'live_uae_telemetry'[Status] <> "NORMAL")
+		formatString: #,0
+		displayFolder: KPIs
+
+	measure 'Average Signal Quality' = AVERAGE('live_uae_telemetry'[Signal_Quality_Pct])
+		formatString: 0.0\%
+		displayFolder: KPIs
+
+	measure 'Average Latency' = AVERAGE('live_uae_telemetry'[Latency_ms])
+		formatString: #,0 "ms"
+		displayFolder: KPIs
+
+	measure 'Aircraft with SATCOM' = CALCULATE(COUNTROWS('live_uae_telemetry'), 'live_uae_telemetry'[SATCOM_Link] <> "VHF/Ground")
+		formatString: #,0
+		displayFolder: KPIs
+
+	measure 'Last Data Update UTC' = MAX('live_uae_telemetry'[Timestamp_UTC])
+		formatString: dd mmm yyyy, hh:mm \"UTC\"
+		displayFolder: KPIs
+
+	column ICAO24_Address
+		dataType: string
+		lineageTag: d1ab4440-8ecf-4ba9-9a30-5c0da911b63d
+		summarizeBy: none
+		sourceColumn: ICAO24_Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column Callsign
+		dataType: string
+		lineageTag: 2f495e5e-ee0c-4c35-b307-bcb47498ef80
+		summarizeBy: none
+		sourceColumn: Callsign
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country_of_Origin
+		dataType: string
+		lineageTag: 4f259d94-70fd-4c1f-b3dc-77a955461d97
+		summarizeBy: none
+		sourceColumn: Country_of_Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		lineageTag: 4e4a9fd6-ecda-4c13-af49-313a58473f7e
+		dataCategory: Longitude
+		summarizeBy: sum
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latitude
+		dataType: double
+		lineageTag: 4fce1b4f-710d-4447-bfde-a57857b71037
+		dataCategory: Latitude
+		summarizeBy: sum
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Altitude_Baro_m
+		dataType: double
+		lineageTag: b8a2fc70-9a29-4b0e-822a-420537d4c231
+		summarizeBy: sum
+		sourceColumn: Altitude_Baro_m
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Velocity_ms
+		dataType: double
+		lineageTag: 2201f5fa-f15e-49c0-9537-44f42e582317
+		summarizeBy: sum
+		sourceColumn: Velocity_ms
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Heading_Deg
+		dataType: double
+		lineageTag: 19d4ce56-fea0-4f72-8449-912570602f04
+		summarizeBy: sum
+		sourceColumn: Heading_Deg
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Timestamp_UTC
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f1181fb-4cc2-461b-84ae-d15cf6f817e0
+		summarizeBy: none
+		sourceColumn: Timestamp_UTC
+
+		variation Variation
+			isDefault
+			relationship: 68a18aee-597e-410e-bc17-46fad6646a16
+			defaultHierarchy: LocalDateTable_ca5357d1-eb99-4f4e-a2b8-1fd7fe778f20.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Altitude_ft
+		dataType: int64
+		formatString: 0
+		lineageTag: acbe7493-8714-4fc0-a575-ccb62d921eb5
+		summarizeBy: sum
+		sourceColumn: Altitude_ft
+
+		annotation SummarizationSetBy = Automatic
+
+	column Velocity_kts
+		dataType: double
+		lineageTag: 472e698c-e566-48e2-b1b8-93732d8d1517
+		summarizeBy: sum
+		sourceColumn: Velocity_kts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Distance_km
+		dataType: double
+		lineageTag: 7c831000-624b-40a5-a147-e0a1033ebe2a
+		summarizeBy: sum
+		sourceColumn: Distance_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SATCOM_Link
+		dataType: string
+		lineageTag: 9cc07874-d875-4454-9507-35b34f1bb22a
+		summarizeBy: none
+		sourceColumn: SATCOM_Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column Signal_Quality_Pct
+		dataType: int64
+		formatString: 0
+		lineageTag: c0114677-9ec2-4689-8b2c-0526c4871827
+		summarizeBy: sum
+		sourceColumn: Signal_Quality_Pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latency_ms
+		dataType: int64
+		formatString: 0
+		lineageTag: d9a7e23b-d27f-452e-bd51-dde0b6cad21b
+		summarizeBy: sum
+		sourceColumn: Latency_ms
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f6ac811d-133a-40da-b62d-e900463c96f8
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition live_uae_telemetry = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Saher Afzal\Aviation_Dashboard\live_uae_telemetry.csv"),[Delimiter=",", Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Timestamp_UTC", type datetime}, {"ICAO24_Address", type text}, {"Callsign", type text}, {"Country_of_Origin", type text}, {"Longitude", type number}, {"Latitude", type number}, {"Altitude_Baro_m", type number}, {"Velocity_ms", type number}, {"Heading_Deg", type number}, {"Altitude_ft", Int64.Type}, {"Velocity_kts", type number}, {"Distance_km", type number}, {"SATCOM_Link", type text}, {"Signal_Quality_Pct", Int64.Type}, {"Latency_ms", Int64.Type}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "portfolio_kpi_3",
+  "position": {
+    "x": 528,
+    "y": 28,
+    "z": 10,
+    "height": 126,
+    "width": 224,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Average Signal Quality"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Average Signal Quality",
+              "nativeQueryRef": "Average Signal Quality"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg Signal Quality'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

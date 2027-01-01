@@ -1,0 +1,215 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b3e2d36a595468bbecb4",
+  "position": {
+    "x": 32,
+    "y": 190,
+    "z": 1,
+    "height": 490,
+    "width": 770,
+    "tabOrder": 5
+  },
+  "visual": {
+    "visualType": "map",
+    "query": {
+      "queryState": {
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "SATCOM_Link"
+                }
+              },
+              "queryRef": "live_uae_telemetry.SATCOM_Link",
+              "nativeQueryRef": "SATCOM_Link"
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "live_uae_telemetry"
+                        }
+                      },
+                      "Property": "Velocity_ms"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(live_uae_telemetry.Velocity_ms)",
+              "nativeQueryRef": "Sum of Velocity_ms"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "live_uae_telemetry"
+                        }
+                      },
+                      "Property": "Altitude_Baro_m"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(live_uae_telemetry.Altitude_Baro_m)",
+              "nativeQueryRef": "Sum of Altitude_Baro_m"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Longitude"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Longitude",
+              "nativeQueryRef": "Longitude"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Latitude"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Latitude",
+              "nativeQueryRef": "Latitude"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'LIVE UAE AIRSPACE  |  Aircraft positions by simulated SATCOM link'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8bc8b55f1c10b9003c21",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "live_uae_telemetry"
+              }
+            },
+            "Property": "Latitude"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "260f43974dea2994e989",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "live_uae_telemetry"
+              }
+            },
+            "Property": "Longitude"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9789312215c6ea9bab1d",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "live_uae_telemetry"
+                  }
+                },
+                "Property": "Altitude_Baro_m"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c28c0bc0ed3da5c577da",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "live_uae_telemetry"
+                  }
+                },
+                "Property": "Velocity_ms"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "808efd56e29d0ed5819a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "live_uae_telemetry"
+              }
+            },
+            "Property": "SATCOM_Link"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "portfolio_satcom_distribution",
+  "position": {
+    "x": 824,
+    "y": 190,
+    "z": 2,
+    "height": 225,
+    "width": 424,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "SATCOM_Link"
+                }
+              },
+              "queryRef": "live_uae_telemetry.SATCOM_Link",
+              "nativeQueryRef": "SATCOM_Link"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Total Aircraft"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Total Aircraft",
+              "nativeQueryRef": "Total Aircraft"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SATCOM LINK DISTRIBUTION'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

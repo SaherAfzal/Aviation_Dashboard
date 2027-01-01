@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "portfolio_flight_operations_table",
+  "position": {
+    "x": 824,
+    "y": 432,
+    "z": 3,
+    "height": 248,
+    "width": 424,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Callsign"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Callsign",
+              "nativeQueryRef": "Callsign"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "SATCOM_Link"
+                }
+              },
+              "queryRef": "live_uae_telemetry.SATCOM_Link",
+              "nativeQueryRef": "SATCOM_Link"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Altitude_ft"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Altitude_ft",
+              "nativeQueryRef": "Altitude_ft"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Velocity_kts"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Velocity_kts",
+              "nativeQueryRef": "Velocity_kts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "live_uae_telemetry"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "live_uae_telemetry.Status",
+              "nativeQueryRef": "Status"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FLIGHT OPERATIONS'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
