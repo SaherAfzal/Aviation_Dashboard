@@ -1,133 +1,245 @@
 # UAE Aviation Operations & SATCOM Analytics
 
-A Python and Power BI project that turns live aircraft state data over UAE airspace into an operational-style dashboard. The pipeline retrieves public flight telemetry from the OpenSky Network, derives flight metrics, applies an explicitly simulated SATCOM link-selection model, and presents the resulting snapshot in Power BI.
+A Python and Power BI aviation analytics project that transforms live aircraft telemetry over UAE airspace into an operational-style dashboard.
 
-> **Scope note:** This is an educational analytics prototype, not an air-traffic-control, flight-following, safety-alerting, or operational SATCOM system. Link selection, signal quality, latency, and anomaly flags are rule-based demonstrations rather than measurements or validated operational decisions.
+The system retrieves publicly available aircraft state data from the OpenSky Network, processes flight information, applies a rule-based simulated Satellite Communication (SATCOM) link-selection model, and visualizes the resulting analytics through Power BI.
 
-![UAE flight telemetry map](assets/uae-flight-map.png)
+> **Project scope:** This is an educational analytics prototype. It is not an air traffic control, flight-following, safety-alerting, or operational SATCOM system. SATCOM link selection, signal quality, latency, and anomaly indicators are simulated for demonstration purposes.
 
-## Project at a glance
+![UAE Flight Telemetry Map](assets/uae-flight-map.png)
 
-| Layer | Implementation |
+---
+
+## Project Overview
+
+| Component | Technology |
 |---|---|
-| Data source | OpenSky Network API (OAuth2) |
-| Collection and processing | Python, `opensky-api`, Pandas |
-| Derived telemetry | Unit conversion, distance from Abu Dhabi, rule-based link selection |
-| Storage | Current-snapshot and append-only CSV files |
-| Analytics and presentation | Power BI Desktop (PBIP project) |
+| Data source | OpenSky Network API |
+| Authentication | OAuth2 |
+| Data collection | Python |
+| Data processing | Pandas, OpenSky API |
+| Data storage | CSV |
+| Analytics and visualization | Microsoft Power BI |
+| Report format | Power BI Project (PBIP) |
 
-## Dashboard contents
+The project combines real aircraft state data with simulated communication analytics to demonstrate how aviation telemetry can be processed, interpreted, and presented through an interactive dashboard.
 
-The report page, **UAE Airspace Operations**, is arranged as an operations overview: five KPI cards (aircraft count, active rule flags, average simulated signal quality, average simulated latency, and latest data timestamp), a UAE aircraft-position map, a SATCOM-link distribution chart, and a flight-operations table.
+## Dashboard Features
 
-The KPI measures are calculated from the rows currently loaded into the Power BI model. The report uses Import mode, so refreshing the report is a separate action from the Python polling loop. The Python process polls every 20 seconds; Power BI Desktop must be refreshed manually to load a newer CSV snapshot.
+The Power BI report, **UAE Airspace Operations**, provides an overview of aircraft activity and simulated communication performance.
 
-## Processing logic
+Key dashboard components include:
 
-1. Request aircraft state vectors within the configured UAE bounding box.
-2. Ignore records without latitude or longitude.
-3. Convert barometric altitude from metres to feet and velocity from metres/second to knots.
-4. Calculate great-circle distance from an approximate Abu Dhabi reference coordinate.
-5. Apply a deterministic rule to assign a simulated communication-link category.
-6. Generate illustrative signal-quality and latency values for the selected category.
-7. Apply simple flags for selected emergency squawk codes and a low-altitude/high-speed condition.
-8. Write the latest snapshot to `live_uae_telemetry.csv` and append each snapshot to `telemetry_history.csv`.
+- **Total Aircraft:** Number of aircraft currently represented in the imported dataset.
+- **Active Alerts:** Count of records triggering the implemented rule-based flags.
+- **Average Signal Quality:** Average simulated signal-quality percentage.
+- **Average Latency:** Average simulated communication latency.
+- **Last Update:** Timestamp associated with the latest imported telemetry.
+- **UAE Aircraft Map:** Geographic visualization of aircraft positions.
+- **SATCOM Distribution:** Distribution of aircraft across simulated communication-link categories.
+- **Flight Operations Table:** Detailed aircraft telemetry and derived metrics.
 
-### Simulated link-selection rules
+The dashboard uses imported CSV data. Power BI must be refreshed manually to load a newer snapshot; the Python polling process does not automatically refresh the report.
 
-| Condition (evaluated in order) | Simulated category | Quality | Latency |
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[OpenSky Network API] --> B[Python Telemetry Collector]
+    B --> C[Data Processing]
+    C --> D[Flight Metrics and Calculations]
+    D --> E[Simulated SATCOM Link Selection]
+    E --> F[Current Telemetry CSV]
+    E --> G[Historical Telemetry CSV]
+    F --> H[Power BI Semantic Model]
+    H --> I[UAE Airspace Operations Dashboard]
+```
+
+## Data Processing Workflow
+
+The Python collector performs the following operations:
+
+1. Connects to the OpenSky Network API.
+2. Retrieves aircraft state vectors within a configured UAE-region bounding box.
+3. Filters records without valid geographic coordinates.
+4. Converts altitude from metres to feet.
+5. Converts velocity from metres per second to knots.
+6. Calculates approximate distance from an Abu Dhabi reference coordinate.
+7. Assigns a simulated SATCOM communication-link category.
+8. Generates illustrative signal-quality and latency values.
+9. Identifies selected emergency squawk codes and rule-based flight-condition flags.
+10. Exports the latest telemetry snapshot and appends records to the historical dataset.
+
+### Simulated SATCOM Link Selection
+
+The project implements a deterministic rule-based model to demonstrate communication-link selection.
+
+| Condition (evaluated in order) | Simulated Link | Signal Quality | Latency |
 |---|---|---:|---:|
 | Distance under 120 km and altitude above 3,000 ft | VHF / Ground | 98% | 25 ms |
 | Otherwise, distance under 280 km | L-Band SATCOM | 86% | 480 ms |
-| Otherwise, speed above 450 kt | Ka-Band SATCOM (High-Speed) | 92% | 620 ms |
+| Otherwise, speed above 450 knots | Ka-Band SATCOM (High-Speed) | 92% | 620 ms |
 | Otherwise | Ka-Band SATCOM (Backup) | 78% | 700 ms |
 
-These fixed values are illustrative outputs of the rule set. They are not real link budgets, signal measurements, or network latency observations.
+**Important:** These values are illustrative outputs generated by the project's rules. They are not real satellite measurements, network latency observations, or validated communication-link performance.
 
-## Architecture
+---
 
-```mermaid
-flowchart LR
-    A[OpenSky Network] --> B[Python collector]
-    B --> C[Telemetry processing]
-    C --> D[Rule-based SATCOM simulation]
-    D --> E[Current snapshot CSV]
-    D --> F[Historical CSV log]
-    E --> G[Power BI semantic model]
-    G --> H[Operations dashboard]
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or later
+- Windows, macOS, or Linux
+- Microsoft Power BI Desktop (Windows) for opening and refreshing the report
+- OpenSky Network account and API credentials
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/SaherAfzal/Aviation_Dashboard.git
+cd Aviation_Dashboard
 ```
 
-## Run locally
-
-### Requirements
-
-- Windows, macOS, or Linux with Python 3.10+
-- Power BI Desktop for opening and refreshing the report (Windows)
-- An OpenSky account and API credentials
-
-### 1. Install Python dependencies
+### 2. Create a virtual environment
 
 ```bash
 python -m venv .venv
-# Windows PowerShell:
-.venv\Scripts\Activate.ps1
-# macOS/Linux:
+```
+
+Activate it using the appropriate command:
+
+**Windows PowerShell**
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+
+```bash
 source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-### 2. Add credentials locally
+### 4. Configure API credentials
 
-Copy `credentials.example.json` to `credentials.json` in the same folder as `main.py`, then enter your own OpenSky OAuth2 client credentials. **Never commit or share `credentials.json`.** The actual credentials file is intentionally excluded from this project package.
+Copy `credentials.example.json` and rename the copy to:
 
-### 3. Start telemetry collection
+```text
+credentials.json
+```
+
+Enter your own OpenSky OAuth2 client credentials in the new file.
+
+Keep `credentials.json` private. It is excluded from version control and must never be committed or uploaded to GitHub.
+
+### 5. Run the telemetry collector
 
 ```bash
 python main.py
 ```
 
-The script writes the two CSV files beside `main.py`. Stop it with `Ctrl+C`. If the API temporarily fails, the script reports the error and continues on the next polling cycle.
+The script periodically retrieves aircraft telemetry and updates the local CSV files.
 
-### 4. Open the Power BI project
+- `live_uae_telemetry.csv` stores the latest snapshot.
+- `telemetry_history.csv` stores historical records.
 
-Open `Aviation_Dashboard_Edit.pbip` in Power BI Desktop. The report's current Power Query source was authored against the original local path:
+The collector polls approximately every 20 seconds. Stop execution using `Ctrl+C`.
+
+### 6. Open the Power BI dashboard
+
+Open the following file in Power BI Desktop:
 
 ```text
-C:\Users\Saher Afzal\Aviation_Dashboard\live_uae_telemetry.csv
+Aviation_Dashboard_Edit.pbip
 ```
 
-When opening the project from another folder or computer, update the CSV path in **Home → Transform data → Data source settings** (or edit the `File.Contents(...)` path in the `live_uae_telemetry` query) to point to that folder's `live_uae_telemetry.csv`. Then select **Close & Apply**. This one-time path update is required because Power Query's file source is stored as a local path in the project.
+**Configure the CSV data source**
 
-With `main.py` running, use **Home → Refresh** in Power BI Desktop to load the latest snapshot. The Python polling loop does not trigger Power BI refresh automatically.
+The Power BI project uses a local CSV file path. When opening the project on another computer or in a different folder:
 
-## Repository structure
+1. Ensure `main.py` has generated `live_uae_telemetry.csv`.
+2. Open Power BI Desktop.
+3. Navigate to **Home → Transform data**.
+4. Locate the `live_uae_telemetry` query.
+5. Update its file source to the location of your local `live_uae_telemetry.csv`.
+6. Select **Close & Apply**.
+7. Use **Home → Refresh** to load the latest data.
+
+The CSV source path must be configured for the computer running Power BI.
+
+---
+
+## Repository Structure
 
 ```text
 Aviation_Dashboard/
+│
 ├── Aviation_Dashboard_Edit.pbip
+│
 ├── Aviation_Dashboard_Edit.Report/
+│   └── Power BI report definition and visuals
+│
 ├── Aviation_Dashboard_Edit.SemanticModel/
+│   └── Semantic model, tables and relationships
+│
+├── assets/
+│   └── uae-flight-map.png
+│
 ├── main.py
 ├── requirements.txt
 ├── credentials.example.json
-├── live_uae_telemetry.csv       # sample/current snapshot
-├── telemetry_history.csv       # sample history
+├── telemetry_history.csv
 ├── README.md
-└── assets/
-    └── uae-flight-map.png
+└── .gitignore
 ```
 
-## Data and modelling limitations
+**Locally generated files (not committed):**
 
-- OpenSky coverage and update availability depend on the source service, account limits, and network conditions.
-- The geographic bounding box is an approximate UAE-region filter and does not guarantee complete national airspace coverage.
-- The Abu Dhabi coordinate is a reference point for distance calculations, not an aircraft ground station.
-- The link-selection thresholds and link metrics are simplified assumptions created for demonstration.
-- The anomaly checks are heuristic examples and must not be interpreted as validated safety alerts.
-- Power BI uses imported CSV data and requires a manual refresh unless a separate refresh automation is configured.
+```text
+credentials.json
+live_uae_telemetry.csv
+```
+
+Power BI temporary workspace files are also excluded from version control.
+
+---
+
+## Technical Limitations
+
+- Aircraft availability depends on OpenSky Network coverage, API access, account limits, and network conditions.
+- The configured geographic bounding box approximates the UAE region and does not guarantee complete airspace coverage.
+- Distance calculations use an approximate Abu Dhabi reference coordinate.
+- SATCOM link-selection thresholds are simplified assumptions.
+- Signal-quality and latency values are simulated rather than measured.
+- Anomaly indicators are rule-based examples, not validated aviation safety alerts.
+- Power BI uses imported CSV data and requires manual refreshing.
+- The Power BI CSV source path requires local configuration when the project is moved to another computer.
+
+---
+
+## Future Improvements
+
+Potential extensions include:
+
+- More advanced aircraft trajectory analysis.
+- Historical flight activity and trend visualization.
+- Improved anomaly-detection techniques.
+- More sophisticated communication-link selection models.
+- Automated Power BI data-refresh workflows.
+- Integration of additional aviation and satellite communication datasets.
+
+---
 
 ## Author
 
-**Saher Afzal** · Computer Science
+**Saher Afzal**  
+Computer Science
 
-[View the GitHub repository](https://github.com/SaherAfzal/Aviation_Dashboard)
+[GitHub Profile](https://github.com/SaherAfzal) · [Project Repository](https://github.com/SaherAfzal/Aviation_Dashboard)
